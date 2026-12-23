@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wallets_title">Wallets</string>
+    <string name="wallets_help_what_1">Your wallets and accounts with their book balance and reconciliation status.</string>
+    <string name="wallets_help_how_1">Tap a wallet to open its details, or add a new wallet.</string>
+</resources>

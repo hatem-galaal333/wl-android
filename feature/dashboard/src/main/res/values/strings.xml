@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dashboard_title">Home</string>
+    <string name="dashboard_help_what_1">Balances of all wallets and this month\'s income, expenses and fees.</string>
+    <string name="dashboard_help_what_2">The latest recorded transactions.</string>
+    <string name="dashboard_help_how_1">Tap a wallet card to open its details.</string>
+    <string name="dashboard_help_how_2">Tap the review alert to open the review queue.</string>
+    <string name="dashboard_empty_title">No transactions yet</string>
+    <string name="dashboard_empty_message">Transactions will appear here automatically once message reading is enabled in a later version.</string>
+</resources>

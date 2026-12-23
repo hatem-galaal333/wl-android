@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wallets_title">المحافظ</string>
+    <string name="wallets_help_what_1">محافظك وحساباتك مع الرصيد الدفتري وحالة المطابقة.</string>
+    <string name="wallets_help_how_1">اضغط على محفظة لفتح تفاصيلها، أو أضف محفظة جديدة.</string>
+</resources>

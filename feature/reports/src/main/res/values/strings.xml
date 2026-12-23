@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="reports_title">Reports</string>
+    <string name="reports_help_what_1">Totals, monthly trend and expenses by category.</string>
+    <string name="reports_help_how_1">Filter by period, wallet or task; export or send by email.</string>
+</resources>

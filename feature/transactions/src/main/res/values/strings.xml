@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="transactions_title">Transactions</string>
+    <string name="transactions_help_what_1">All transactions grouped by day, with the fees under each transfer.</string>
+    <string name="transactions_help_how_1">Search and filter by wallet, type, category or task.</string>
+</resources>

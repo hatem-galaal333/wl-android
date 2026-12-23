@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ui_help">Page help</string>
+    <string name="ui_help_title">Page help: %1$s</string>
+    <string name="ui_help_what">What does this page show?</string>
+    <string name="ui_help_how">How do you use it?</string>
+    <string name="ui_help_states">Colours and states</string>
+    <string name="ui_close">Close</string>
+    <string name="ui_back">Back</string>
+    <string name="ui_coming_soon">This screen will be available in a later version.</string>
+    <string name="ui_currency_egp">EGP</string>
+</resources>

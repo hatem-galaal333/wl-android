@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="transactions_title">الحركات</string>
+    <string name="transactions_help_what_1">كل الحركات مجمّعة حسب اليوم، والرسوم تحت كل تحويل.</string>
+    <string name="transactions_help_how_1">ابحث وفلتر حسب المحفظة أو النوع أو التصنيف أو المهمة.</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="reports_title">التقارير</string>
+    <string name="reports_help_what_1">الإجماليات والاتجاه الشهري والمصروفات حسب التصنيف.</string>
+    <string name="reports_help_how_1">فلتر حسب الفترة أو المحفظة أو المهمة؛ صدّر أو أرسل بالبريد.</string>
+</resources>

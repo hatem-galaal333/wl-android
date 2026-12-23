@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_title">Settings</string>
+    <string name="settings_help_what_1">All app settings grouped by topic.</string>
+    <string name="settings_help_how_1">Tap any item to open its screen.</string>
+</resources>
