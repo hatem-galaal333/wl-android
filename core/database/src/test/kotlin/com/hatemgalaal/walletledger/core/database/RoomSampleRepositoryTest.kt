@@ -26,7 +26,7 @@ class RoomSampleRepositoryTest {
         ApplicationProvider.getApplicationContext(),
         WalletLedgerDatabase::class.java,
     ).allowMainThreadQueries().build()
-    private val repo = RoomSampleRepository(db.sampleDao())
+    private val repo = RoomSampleRepository { db.sampleDao() }
     private val t0 = Instant.parse("2026-12-24T10:00:00Z")
 
     @After

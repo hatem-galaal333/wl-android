@@ -23,7 +23,7 @@ class EncryptedDatabaseTest {
         val keys = KeystoreDatabaseKeyProvider(context)
         val db = DatabaseModule.database(context, keys)
         val marker = "MARKER-CLEAR-TEXT-تحويل-9F3A"
-        RoomSampleRepository(db.sampleDao()).add(MessageSource.SMS, "VF-Cash", marker, Instant.now())
+        RoomSampleRepository { db.sampleDao() }.add(MessageSource.SMS, "VF-Cash", marker, Instant.now())
         db.close()
 
         val bytes = context.getDatabasePath(WalletLedgerDatabase.FILE_NAME).readBytes()
