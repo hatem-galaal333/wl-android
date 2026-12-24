@@ -1,5 +1,7 @@
 package com.hatemgalaal.walletledger.core.parsing.sample
 
+import com.hatemgalaal.walletledger.core.domain.sample.MessageSource
+
 /**
  * Decides whether a text is financial (spec FR-CAP-3). Everything else is dropped and never stored.
  * - SMS from a known financial sender: kept (even promos, so later ignore rules can be learnt).

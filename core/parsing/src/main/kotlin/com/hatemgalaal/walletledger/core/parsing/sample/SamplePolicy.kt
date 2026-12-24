@@ -1,5 +1,7 @@
 package com.hatemgalaal.walletledger.core.parsing.sample
 
+import com.hatemgalaal.walletledger.core.domain.sample.MessageSource
+
 /** Result of looking at one captured text. Only [Keep] is ever written to storage. */
 sealed interface SampleDecision {
     /** Card data or a one-time code: count it, never store it (FR-CAP-4). */
