@@ -8,6 +8,11 @@ package com.hatemgalaal.walletledger.core.domain.money
  */
 data class Money(val minorUnits: Long, val currency: CurrencyCode) : Comparable<Money> {
 
+    init {
+        // Long.MIN_VALUE has no positive counterpart: negating or printing it would be wrong.
+        require(minorUnits != Long.MIN_VALUE) { "Amount out of range" }
+    }
+
     operator fun plus(other: Money): Money = Money(Math.addExact(minorUnits, sameCurrency(other)), currency)
 
     operator fun minus(other: Money): Money = Money(Math.subtractExact(minorUnits, sameCurrency(other)), currency)
