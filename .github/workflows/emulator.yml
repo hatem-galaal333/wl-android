@@ -37,8 +37,9 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v4
 
-      - name: Build debug APK
-        run: ./gradlew :app:assembleDebug
+      # Optimised like the release a customer installs (R8), signed with the debug key.
+      - name: Build benchmark APK
+        run: ./gradlew :app:assembleBenchmark
 
       - name: Run the tour on a Pixel-sized emulator (Android 15)
         uses: reactivecircus/android-emulator-runner@v2
@@ -49,7 +50,7 @@ jobs:
           profile: pixel_6
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
-          script: scripts/emulator-tour.sh app/build/outputs/apk/debug/app-debug.apk tour-screens
+          script: scripts/emulator-tour.sh app/build/outputs/apk/benchmark/app-benchmark.apk tour-screens com.hatemgalaal.walletledger.benchmark
 
       - uses: actions/upload-artifact@v4
         if: always()

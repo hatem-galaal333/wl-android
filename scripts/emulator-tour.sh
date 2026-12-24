@@ -3,9 +3,9 @@
 # light/dark, then stresses the app: largest font, small screen, rotation, process death, back
 # button, thousands of random taps (monkey) and cold-start time. Screenshots + report.txt go to
 # <out-dir>. Exits non-zero if any check fails or the app crashes/freezes.
-# Usage: scripts/emulator-tour.sh <apk> <out-dir>
+# Usage: scripts/emulator-tour.sh <apk> <out-dir> [package]
 set -uo pipefail
-APK="$1"; OUT="$2"; PKG="com.hatemgalaal.walletledger"
+APK="$1"; OUT="$2"; PKG="${3:-com.hatemgalaal.walletledger}"
 mkdir -p "$OUT"
 REPORT="$OUT/report.txt"; : > "$REPORT"; FAILS=0
 ok() { echo "PASS  $*" | tee -a "$REPORT"; }
@@ -40,7 +40,7 @@ tour() { # $1 prefix, $2 locale, $3 night(yes|no), tab labels..., last arg = hel
   adb shell cmd uimode night "$night" > /dev/null
   adb shell cmd locale set-app-locales "$PKG" --locales "$locale" > /dev/null
   adb shell am force-stop "$PKG"
-  adb shell am start -W -n "$PKG/.MainActivity" > /dev/null
+  adb shell am start -W -n "$PKG/com.hatemgalaal.walletledger.MainActivity" > /dev/null
   sleep 4
   shot "$prefix-1-home"
   local i=2
@@ -51,7 +51,7 @@ tour() { # $1 prefix, $2 locale, $3 night(yes|no), tab labels..., last arg = hel
 }
 
 alive() { adb shell pidof "$PKG" > /dev/null; }
-launch() { adb shell am force-stop "$PKG"; adb shell am start -W -n "$PKG/.MainActivity" > /dev/null; sleep 3; }
+launch() { adb shell am force-stop "$PKG"; adb shell am start -W -n "$PKG/com.hatemgalaal.walletledger.MainActivity" > /dev/null; sleep 3; }
 
 tour ar-light ar-EG no  "الحركات" "المحافظ" "التقارير" "الإعدادات" "شرح الصفحة"
 tour ar-dark  ar-EG yes "الحركات" "المحافظ" "التقارير" "الإعدادات" "شرح الصفحة"
@@ -89,7 +89,7 @@ CTX=process-death
 launch; tap_label "التقارير"
 adb shell input keyevent KEYCODE_HOME; sleep 2
 adb shell am kill "$PKG"; sleep 2
-adb shell am start -n "$PKG/.MainActivity" > /dev/null; sleep 4
+adb shell am start -n "$PKG/com.hatemgalaal.walletledger.MainActivity" > /dev/null; sleep 4
 shot "stress-after-process-death"
 if alive; then ok "restored after process death"; else bad "app did not come back after process death"; fi
 
@@ -113,7 +113,7 @@ CTX=startup
 times=()
 for _ in 1 2 3 4 5; do
   adb shell am force-stop "$PKG"
-  t=$(adb shell am start -W -n "$PKG/.MainActivity" | sed -n 's/TotalTime: *//p' | tr -d '\r')
+  t=$(adb shell am start -W -n "$PKG/com.hatemgalaal.walletledger.MainActivity" | sed -n 's/TotalTime: *//p' | tr -d '\r')
   times+=("$t"); sleep 1
 done
 median=$(printf "%s\n" "${times[@]}" | sort -n | sed -n 3p)
