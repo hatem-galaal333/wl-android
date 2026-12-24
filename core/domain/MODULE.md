@@ -6,4 +6,4 @@
 
 **May depend on.** Nothing (rule enforced by `verifyModuleRules`).
 
-**Status.** Phase 1: Money + tests. Phase 2+: full model.
+**Status.** Phase 1: Money + tests. Phase 2: `sample` package (`Sample`, `SampleStats`, `MessageSource`, `SampleRepository`, `CaptureSettings`, `SampleJson`). Phase 3+: full model.

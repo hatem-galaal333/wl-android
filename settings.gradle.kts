@@ -46,4 +46,5 @@ include(
     ":feature:settings",
     ":feature:backup",
     ":feature:lock",
+    ":feature:samples",
 )

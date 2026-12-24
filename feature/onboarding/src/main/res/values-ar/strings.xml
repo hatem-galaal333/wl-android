@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="permissions_title">الأذونات</string>
+    <string name="permissions_intro">يحتاج التطبيق إلى إذنين لجمع رسائل البنوك والمحافظ، وتبقى كل البيانات على هذا الجهاز.</string>
+    <string name="permissions_sms_title">استقبال الرسائل النصية</string>
+    <string name="permissions_sms_reason">لقراءة رسائل البنوك والمحافظ فور وصولها. تُتجاهل الرسائل الشخصية ولا تُحفظ أبدًا.</string>
+    <string name="permissions_notifications_title">قراءة إشعارات البنوك والمحافظ</string>
+    <string name="permissions_notifications_reason">لقراءة إشعارات التطبيقات التي تختارها فقط، مثل إنستاباي أو تطبيق بنكك. تُتجاهل باقي التطبيقات.</string>
+    <string name="permissions_allow">سماح</string>
+    <string name="permissions_open_settings">فتح الإعدادات</string>
+    <string name="permissions_open_app_settings">فتح إعدادات التطبيق</string>
+    <string name="permissions_restricted_title">لا يمكنك تفعيل الإذن؟</string>
+    <string name="permissions_restricted_step_1">1. اضغط «فتح معلومات التطبيق» بالأسفل.</string>
+    <string name="permissions_restricted_step_2">2. اضغط القائمة (⋮) في أعلى الشاشة، ثم «السماح بالإعدادات المقيّدة».</string>
+    <string name="permissions_restricted_step_3">3. ارجع إلى هنا وفعّل الإذن مرة أخرى.</string>
+    <string name="permissions_open_app_info">فتح معلومات التطبيق</string>
+    <string name="permissions_choose_apps">اختيار التطبيقات</string>
+    <string name="permissions_not_asked">لا يطلب التطبيق إذن الإنترنت ولا جهات الاتصال ولا قراءة الرسائل القديمة.</string>
+    <string name="permissions_help_what_1">الإذنان اللذان يحتاجهما جامع العيّنات، وحالة كل منهما.</string>
+    <string name="permissions_help_what_2">دليل للحالة التي يمنع فيها أندرويد الإذن باعتباره إعدادًا مقيّدًا.</string>
+    <string name="permissions_help_how_1">اضغط «سماح» أو «فتح الإعدادات» بجوار كل إذن.</string>
+    <string name="permissions_help_how_2">إذا كان المفتاح باهتًا في إعدادات أندرويد، فاتبع الخطوات الثلاث في الدليل.</string>
+    <string name="apps_title">اختيار التطبيقات</string>
+    <string name="apps_intro">تُقرأ إشعارات التطبيقات المحدّدة فقط. حدّدنا لك تطبيقات البنوك والمحافظ، فراجع القائمة.</string>
+    <string name="apps_search">البحث في التطبيقات</string>
+    <string name="apps_no_match">لا يوجد تطبيق يطابق البحث.</string>
+    <string name="apps_suggested">مقترح: بنك أو محفظة</string>
+    <string name="apps_save">حفظ (%1$s)</string>
+    <string name="apps_help_what_1">التطبيقات المثبّتة على هذا الهاتف، وتظهر تطبيقات البنوك والمحافظ المقترحة أولًا.</string>
+    <string name="apps_help_what_2">لا تُقرأ أبدًا إشعارات التطبيقات غير المحدّدة.</string>
+    <string name="apps_help_how_1">اضغط على صف التطبيق لتحديده أو إلغاء تحديده.</string>
+    <string name="apps_help_how_2">اضغط «حفظ» للاحتفاظ بالقائمة.</string>
+</resources>

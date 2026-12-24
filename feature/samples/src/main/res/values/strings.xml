@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="samples_title">Sample collector</string>
+    <string name="samples_switch_title">Collect samples</string>
+    <string name="samples_status_on">Running. New bank and wallet messages are saved masked.</string>
+    <string name="samples_status_waiting">On, but waiting for permissions.</string>
+    <string name="samples_status_off">Stopped. Nothing is collected.</string>
+    <string name="samples_missing_access">Some permissions are missing, so some messages cannot be collected.</string>
+    <string name="samples_grant">Grant</string>
+    <string name="samples_apps_title">Apps whose notifications are read</string>
+    <string name="samples_apps_none">No apps chosen yet. Tap to choose.</string>
+    <plurals name="samples_apps_count">
+        <item quantity="one">%1$s app</item>
+        <item quantity="other">%1$s apps</item>
+    </plurals>
+    <string name="samples_count_total">Saved samples</string>
+    <string name="samples_count_blocked">Sensitive, blocked</string>
+    <string name="samples_count_sms">From SMS</string>
+    <string name="samples_count_notifications">From notifications</string>
+    <string name="samples_export">Export samples</string>
+    <string name="samples_share_title">Share the samples file</string>
+    <string name="samples_export_failed">The file could not be created. Check the free storage and try again.</string>
+    <string name="samples_delete_all">Delete all samples</string>
+    <string name="samples_delete_title">Delete all samples?</string>
+    <string name="samples_delete_message">All saved samples and counters will be deleted from this device. This cannot be undone.</string>
+    <string name="samples_delete_confirm">Delete</string>
+    <string name="samples_deleted">All samples were deleted.</string>
+    <string name="samples_latest">Latest samples</string>
+    <string name="samples_none">No samples yet. They appear here when a bank or wallet message arrives.</string>
+    <string name="samples_source_sms">SMS</string>
+    <string name="samples_source_app">App notification</string>
+    <string name="samples_privacy_note">Samples are encrypted and stay on this device. Phone numbers, names and reference numbers are hidden before saving. Verification codes and card details are never saved.</string>
+    <string name="samples_help_what_1">The collector saves bank and wallet messages so the app can learn to read them.</string>
+    <string name="samples_help_what_2">Counters show how many samples were saved and how many sensitive messages were blocked.</string>
+    <string name="samples_help_what_3">The list shows the latest samples exactly as stored: already masked.</string>
+    <string name="samples_help_how_1">Keep the switch on and use your phone normally.</string>
+    <string name="samples_help_how_2">Choose the bank and wallet apps whose notifications should be read.</string>
+    <string name="samples_help_how_3">Tap Export samples to share the file. You can open it first to check it.</string>
+</resources>

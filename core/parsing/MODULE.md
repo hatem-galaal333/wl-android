@@ -6,4 +6,4 @@
 
 **May depend on.** `:core:domain` only.
 
-**Status.** Phase 3.
+**Status.** Phase 2: `sample` package — `SamplePolicy` (sensitive → drop, not financial → drop, else mask), `SensitiveDetector`, `FinancialFilter`, `SampleMasker`, `TextNormalizer`, golden file `src/test/resources/golden/samples.txt`. Parsers: Phase 3.

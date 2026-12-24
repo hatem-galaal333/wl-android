@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="samples_title">جامع العيّنات</string>
+    <string name="samples_switch_title">جمع العيّنات</string>
+    <string name="samples_status_on">يعمل الآن. تُحفظ رسائل البنوك والمحافظ الجديدة بعد إخفاء بياناتها.</string>
+    <string name="samples_status_waiting">مُفعَّل، لكنه ينتظر منح الأذونات.</string>
+    <string name="samples_status_off">متوقف. لا يُجمع أي شيء.</string>
+    <string name="samples_missing_access">بعض الأذونات غير ممنوحة، لذا لا يمكن جمع بعض الرسائل.</string>
+    <string name="samples_grant">منح الأذونات</string>
+    <string name="samples_apps_title">التطبيقات التي تُقرأ إشعاراتها</string>
+    <string name="samples_apps_none">لم تُختر أي تطبيقات بعد. اضغط للاختيار.</string>
+    <plurals name="samples_apps_count">
+        <item quantity="zero">%1$s تطبيق</item>
+        <item quantity="one">تطبيق واحد</item>
+        <item quantity="two">تطبيقان</item>
+        <item quantity="few">%1$s تطبيقات</item>
+        <item quantity="many">%1$s تطبيقًا</item>
+        <item quantity="other">%1$s تطبيق</item>
+    </plurals>
+    <string name="samples_count_total">العيّنات المحفوظة</string>
+    <string name="samples_count_blocked">رسائل حساسة حُجبت</string>
+    <string name="samples_count_sms">من الرسائل النصية</string>
+    <string name="samples_count_notifications">من الإشعارات</string>
+    <string name="samples_export">تصدير العيّنات</string>
+    <string name="samples_share_title">مشاركة ملف العيّنات</string>
+    <string name="samples_export_failed">تعذّر إنشاء الملف. تحقّق من المساحة المتاحة ثم حاول مرة أخرى.</string>
+    <string name="samples_delete_all">حذف كل العيّنات</string>
+    <string name="samples_delete_title">هل تريد حذف كل العيّنات؟</string>
+    <string name="samples_delete_message">ستُحذف كل العيّنات المحفوظة والعدّادات من هذا الجهاز. لا يمكن التراجع عن ذلك.</string>
+    <string name="samples_delete_confirm">حذف</string>
+    <string name="samples_deleted">حُذفت كل العيّنات.</string>
+    <string name="samples_latest">أحدث العيّنات</string>
+    <string name="samples_none">لا توجد عيّنات بعد. ستظهر هنا عند وصول رسالة من بنك أو محفظة.</string>
+    <string name="samples_source_sms">رسالة نصية</string>
+    <string name="samples_source_app">إشعار تطبيق</string>
+    <string name="samples_privacy_note">العيّنات مشفّرة وتبقى على هذا الجهاز فقط. تُخفى أرقام الهواتف والأسماء والأرقام المرجعية قبل الحفظ، ولا تُحفظ رموز التحقق ولا بيانات البطاقات أبدًا.</string>
+    <string name="samples_help_what_1">يحفظ الجامع رسائل البنوك والمحافظ ليتعلّم التطبيق قراءتها.</string>
+    <string name="samples_help_what_2">تعرض العدّادات عدد العيّنات المحفوظة وعدد الرسائل الحساسة التي حُجبت.</string>
+    <string name="samples_help_what_3">تعرض القائمة أحدث العيّنات كما حُفظت تمامًا، أي بعد الإخفاء.</string>
+    <string name="samples_help_how_1">اترك المفتاح مُفعَّلًا واستخدم هاتفك كالمعتاد.</string>
+    <string name="samples_help_how_2">اختر تطبيقات البنوك والمحافظ التي تُقرأ إشعاراتها.</string>
+    <string name="samples_help_how_3">اضغط «تصدير العيّنات» لمشاركة الملف، ويمكنك فتحه أولًا لمراجعته.</string>
+</resources>

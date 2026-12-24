@@ -20,6 +20,10 @@ Read this first. It says which module owns which screen, rule or table, so a cha
 | Library versions | `gradle/libs.versions.toml` |
 | Shared build settings (SDK, lint, Kotlin) | `build-logic/convention/` |
 | CI / release | `.github/workflows/` |
+| Which messages are kept, dropped or masked (collector) | `core/parsing/.../sample/` + golden file `core/parsing/src/test/resources/golden/samples.txt` |
+| The database key or encryption | `core/security/.../KeystoreDatabaseKeyProvider.kt`, `core/database/.../DatabaseModule.kt` (ADR-012) |
+| SMS / notification capture | `core/capture/` (receiver, listener, `SampleRecorder`) |
+| Export file format | `core/domain/.../sample/SampleJson.kt` (ADR-013) |
 
 ## Core modules
 | Module | Owns |
@@ -37,7 +41,7 @@ Read this first. It says which module owns which screen, rule or table, so a cha
 ## Feature modules
 | Module | Owns |
 |---|---|
-| `:feature:onboarding` | First-run screens: welcome, permissions with reasons, first import. |
+| `:feature:onboarding` | Permissions with reasons + restricted-settings guide, app picker (Phase 2); welcome and first import later. |
 | `:feature:dashboard` | Home tab: wallet balances, month totals, latest transactions, review alert. Phase 1: empty-state placeholder. |
 | `:feature:transactions` | Transactions tab: list by day, search, filters, details, manual entry. Phase 1: placeholder. |
 | `:feature:wallets` | Wallets tab: wallet list, wallet details, add/edit wallet, reconciliation. Phase 1: placeholder. |
@@ -46,6 +50,7 @@ Read this first. It says which module owns which screen, rule or table, so a cha
 | `:feature:counterparties` | People and merchants the user sends to or receives from. |
 | `:feature:reports` | Reports tab: totals, trends, categories, export. Phase 1: placeholder. |
 | `:feature:email` | Email report settings and sending screens (FR-EML). |
-| `:feature:settings` | Settings tab: all settings grouped by topic. Phase 1: placeholder. |
+| `:feature:settings` | Settings tab: all settings grouped by topic. Phase 2: collector and permissions rows. |
 | `:feature:backup` | Encrypted backup and restore. |
 | `:feature:lock` | App lock screen (PIN/biometric). |
+| `:feature:samples` | Sample collector (v0.1, G5-4): switch, counters, latest masked samples, export (ADR-013), delete all. |

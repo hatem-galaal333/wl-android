@@ -3,4 +3,9 @@
     <string name="settings_title">Settings</string>
     <string name="settings_help_what_1">All app settings grouped by topic.</string>
     <string name="settings_help_how_1">Tap any item to open its screen.</string>
+    <string name="settings_samples">Sample collector</string>
+    <string name="settings_samples_hint">Collect bank and wallet messages so the app learns to read them</string>
+    <string name="settings_permissions">Permissions</string>
+    <string name="settings_permissions_hint">SMS and notification access</string>
+    <string name="settings_more_later">More settings arrive in later versions.</string>
 </resources>

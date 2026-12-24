@@ -24,7 +24,12 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.hatemgalaal.walletledger.feature.dashboard.DASHBOARD_ROUTE
 import com.hatemgalaal.walletledger.feature.dashboard.dashboardScreen
+import com.hatemgalaal.walletledger.feature.onboarding.CAPTURE_APPS_ROUTE
+import com.hatemgalaal.walletledger.feature.onboarding.PERMISSIONS_ROUTE
+import com.hatemgalaal.walletledger.feature.onboarding.onboardingScreens
 import com.hatemgalaal.walletledger.feature.reports.reportsScreen
+import com.hatemgalaal.walletledger.feature.samples.SAMPLES_ROUTE
+import com.hatemgalaal.walletledger.feature.samples.samplesScreen
 import com.hatemgalaal.walletledger.feature.settings.settingsScreen
 import com.hatemgalaal.walletledger.feature.transactions.transactionsScreen
 import com.hatemgalaal.walletledger.feature.wallets.walletsScreen
@@ -42,12 +47,19 @@ fun AppShell() {
 
 @Composable
 private fun AppNavHost(navController: NavHostController) {
+    // Features never call each other; the shell turns their callbacks into navigation (ADR-010).
+    val back: () -> Unit = { navController.popBackStack() }
+    val openSamples: () -> Unit = { navController.navigate(SAMPLES_ROUTE) { launchSingleTop = true } }
+    val openPermissions: () -> Unit = { navController.navigate(PERMISSIONS_ROUTE) { launchSingleTop = true } }
+    val openApps: () -> Unit = { navController.navigate(CAPTURE_APPS_ROUTE) { launchSingleTop = true } }
     NavHost(navController = navController, startDestination = DASHBOARD_ROUTE) {
-        dashboardScreen()
+        dashboardScreen(onOpenSamples = openSamples)
         transactionsScreen()
         walletsScreen()
         reportsScreen()
-        settingsScreen()
+        settingsScreen(onOpenSamples = openSamples, onOpenPermissions = openPermissions)
+        samplesScreen(onBack = back, onOpenPermissions = openPermissions, onOpenApps = openApps)
+        onboardingScreens(onBack = back, onOpenApps = openApps)
     }
 }
 

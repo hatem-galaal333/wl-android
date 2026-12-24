@@ -8,4 +8,4 @@
 
 **Help (؟).** The screen's help text lives in this module's own strings (FR-HLP-3).
 
-**Status.** Phase 1 placeholder; real content Phase 4.
+**Status.** Phase 2: collector status card. Real content Phase 4.

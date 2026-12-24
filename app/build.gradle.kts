@@ -63,6 +63,12 @@ dependencies {
     implementation(project(":feature:wallets"))
     implementation(project(":feature:reports"))
     implementation(project(":feature:settings"))
+    implementation(project(":feature:samples"))
+    implementation(project(":feature:onboarding"))
+    // Core modules the Hilt graph needs at runtime (capture, encrypted storage, key).
+    implementation(project(":core:capture"))
+    implementation(project(":core:database"))
+    implementation(project(":core:security"))
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.navigation.compose)

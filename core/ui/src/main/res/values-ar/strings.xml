@@ -10,4 +10,9 @@
     <string name="ui_coming_soon">ستتوفر هذه الشاشة في إصدار لاحق.</string>
     <string name="ui_currency_egp">ج.م</string>
     <string name="ui_help_preview_note">هذه الشاشة نسخة أولية. النقاط التالية تصف ما ستقدمه عند اكتمالها.</string>
+    <string name="ui_open">فتح</string>
+    <string name="ui_cancel">إلغاء</string>
+    <string name="ui_save">حفظ</string>
+    <string name="ui_allowed">مسموح</string>
+    <string name="ui_not_allowed">غير مسموح</string>
 </resources>
