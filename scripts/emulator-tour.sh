@@ -39,9 +39,15 @@ tap_label() {
   for try in 1 2 3; do
     xy=$(find_label "$1")
     [ -n "$xy" ] && break
+    # A system dialog (e.g. "System UI isn't responding" on a fresh emulator) can cover the app.
+    adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS > /dev/null 2>&1
     sleep 2
   done
-  if [ -z "$xy" ]; then bad "not found on screen: $1 ($CTX) [dump: $(tr -d '\r\n' < "$OUT/.dump.log")]"; return 1; fi
+  if [ -z "$xy" ]; then
+    local seen
+    seen=$(adb shell cat /sdcard/ui.xml | grep -o '\(text\|package\)="[^"]*"' | grep -v '=""' | sort -u | head -15 | tr '\n' ' ')
+    bad "not found on screen: $1 ($CTX) [on screen: $seen]"; return 1
+  fi
   adb shell input tap $xy
   sleep 2
 }
