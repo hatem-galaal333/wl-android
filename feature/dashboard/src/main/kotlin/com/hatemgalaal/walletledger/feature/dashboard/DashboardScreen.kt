@@ -12,7 +12,12 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
@@ -43,13 +48,19 @@ fun NavGraphBuilder.dashboardScreen(onOpenSamples: () -> Unit) {
 
 /** v0.1: the collector status card; balances and transactions arrive in their phase (spec §16). */
 @Composable
-internal fun DashboardScreen(onOpenSamples: () -> Unit, viewModel: DashboardViewModel = hiltViewModel()) {
-    val collector by viewModel.collector.collectAsStateWithLifecycle()
+internal fun DashboardScreen(onOpenSamples: () -> Unit) {
+    // Home is the first screen at app start. The card opens the encrypted database, which costs CPU, so it is
+    // composed only after the first frame is drawn (the emulator test measured +0.5 s cold start otherwise).
+    var firstFrameDrawn by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(Unit) {
+        withFrameNanos { }
+        firstFrameDrawn = true
+    }
     Scaffold(topBar = {
         AppTopBar(title = stringResource(R.string.dashboard_title), help = DashboardHelp)
     }) { padding ->
         Column(Modifier.fillMaxSize().padding(padding)) {
-            collector?.let { CollectorCard(it, onOpenSamples) }
+            if (firstFrameDrawn) CollectorStatusCard(onOpenSamples)
             EmptyState(
                 title = stringResource(R.string.dashboard_empty_title),
                 message = stringResource(R.string.dashboard_empty_message),
@@ -58,6 +69,12 @@ internal fun DashboardScreen(onOpenSamples: () -> Unit, viewModel: DashboardView
             )
         }
     }
+}
+
+@Composable
+private fun CollectorStatusCard(onOpen: () -> Unit, viewModel: DashboardViewModel = hiltViewModel()) {
+    val collector by viewModel.collector.collectAsStateWithLifecycle()
+    collector?.let { CollectorCard(it, onOpen) }
 }
 
 @Composable
