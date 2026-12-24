@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dashboard_title">الرئيسية</string>
+    <string name="dashboard_help_what_1">أرصدة كل المحافظ، ووارد وصادر ورسوم الشهر الحالي.</string>
+    <string name="dashboard_help_what_2">آخر الحركات المسجّلة.</string>
+    <string name="dashboard_help_how_1">اضغط على بطاقة محفظة لفتح تفاصيلها.</string>
+    <string name="dashboard_help_how_2">اضغط على تنبيه المراجعة لفتح قائمة المراجعة.</string>
+    <string name="dashboard_empty_title">لا توجد حركات بعد</string>
+    <string name="dashboard_empty_message">ستظهر الحركات هنا تلقائيًا بعد تفعيل قراءة الرسائل في إصدار لاحق.</string>
+</resources>

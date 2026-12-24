@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ui_help">شرح الصفحة</string>
+    <string name="ui_help_title">شرح الصفحة: %1$s</string>
+    <string name="ui_help_what">ماذا تعرض هذه الصفحة؟</string>
+    <string name="ui_help_how">كيف تستخدمها؟</string>
+    <string name="ui_help_states">الألوان والحالات</string>
+    <string name="ui_close">إغلاق</string>
+    <string name="ui_back">رجوع</string>
+    <string name="ui_coming_soon">ستتوفر هذه الشاشة في إصدار لاحق.</string>
+    <string name="ui_currency_egp">ج.م</string>
+    <string name="ui_help_preview_note">هذه الشاشة نسخة أولية. النقاط التالية تصف ما ستقدمه عند اكتمالها.</string>
+</resources>

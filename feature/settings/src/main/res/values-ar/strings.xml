@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_title">الإعدادات</string>
+    <string name="settings_help_what_1">كل إعدادات التطبيق مجمّعة حسب الموضوع.</string>
+    <string name="settings_help_how_1">اضغط على أي عنصر لفتح شاشته.</string>
+</resources>
