@@ -2,5 +2,5 @@
 <resources>
     <string name="reports_title">Reports</string>
     <string name="reports_help_what_1">Totals, monthly trend and expenses by category.</string>
-    <string name="reports_help_how_1">Filter by period, wallet or task; export or send by email.</string>
+    <string name="reports_help_how_1">Narrow results by period, wallet or task, then export the report or send it by email.</string>
 </resources>

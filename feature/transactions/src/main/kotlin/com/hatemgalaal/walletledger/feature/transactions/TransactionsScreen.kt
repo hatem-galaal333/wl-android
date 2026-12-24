@@ -19,6 +19,7 @@ internal val TransactionsHelp = HelpContent(
     screenTitle = R.string.transactions_title,
     whatItShows = listOf(R.string.transactions_help_what_1),
     howToUse = listOf(R.string.transactions_help_how_1),
+    note = UiR.string.ui_help_preview_note,
 )
 
 fun NavGraphBuilder.transactionsScreen() {
@@ -35,6 +36,7 @@ internal fun TransactionsScreen() {
             title = stringResource(R.string.transactions_title),
             message = stringResource(UiR.string.ui_coming_soon),
             modifier = Modifier.padding(padding),
+            icon = UiR.drawable.ic_transactions,
         )
     }
 }

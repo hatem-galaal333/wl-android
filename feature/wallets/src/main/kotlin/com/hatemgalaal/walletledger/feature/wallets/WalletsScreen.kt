@@ -19,6 +19,7 @@ internal val WalletsHelp = HelpContent(
     screenTitle = R.string.wallets_title,
     whatItShows = listOf(R.string.wallets_help_what_1),
     howToUse = listOf(R.string.wallets_help_how_1),
+    note = UiR.string.ui_help_preview_note,
 )
 
 fun NavGraphBuilder.walletsScreen() {
@@ -35,6 +36,7 @@ internal fun WalletsScreen() {
             title = stringResource(R.string.wallets_title),
             message = stringResource(UiR.string.ui_coming_soon),
             modifier = Modifier.padding(padding),
+            icon = UiR.drawable.ic_wallets,
         )
     }
 }

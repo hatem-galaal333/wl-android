@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
@@ -70,7 +71,15 @@ private fun BottomBar(navController: NavHostController) {
                         contentDescription = null,
                     )
                 },
-                label = { Text(stringResource(destination.label)) },
+                label = {
+                    // One line always: long labels (e.g. "Transactions") must not wrap under the icon.
+                    Text(
+                        text = stringResource(destination.label),
+                        style = MaterialTheme.typography.labelSmall,
+                        maxLines = 1,
+                        softWrap = false,
+                    )
+                },
             )
         }
     }

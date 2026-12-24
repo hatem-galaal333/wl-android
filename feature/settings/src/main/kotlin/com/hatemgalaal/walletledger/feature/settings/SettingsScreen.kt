@@ -19,6 +19,7 @@ internal val SettingsHelp = HelpContent(
     screenTitle = R.string.settings_title,
     whatItShows = listOf(R.string.settings_help_what_1),
     howToUse = listOf(R.string.settings_help_how_1),
+    note = UiR.string.ui_help_preview_note,
 )
 
 fun NavGraphBuilder.settingsScreen() {
@@ -35,6 +36,7 @@ internal fun SettingsScreen() {
             title = stringResource(R.string.settings_title),
             message = stringResource(UiR.string.ui_coming_soon),
             modifier = Modifier.padding(padding),
+            icon = UiR.drawable.ic_settings,
         )
     }
 }

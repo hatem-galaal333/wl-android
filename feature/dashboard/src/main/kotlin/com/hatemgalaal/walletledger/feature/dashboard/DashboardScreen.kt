@@ -7,6 +7,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
+import com.hatemgalaal.walletledger.core.ui.R as UiR
 import com.hatemgalaal.walletledger.core.ui.components.AppTopBar
 import com.hatemgalaal.walletledger.core.ui.components.EmptyState
 import com.hatemgalaal.walletledger.core.ui.components.HelpContent
@@ -18,6 +19,7 @@ internal val DashboardHelp = HelpContent(
     screenTitle = R.string.dashboard_title,
     whatItShows = listOf(R.string.dashboard_help_what_1, R.string.dashboard_help_what_2),
     howToUse = listOf(R.string.dashboard_help_how_1, R.string.dashboard_help_how_2),
+    note = UiR.string.ui_help_preview_note,
 )
 
 fun NavGraphBuilder.dashboardScreen() {
@@ -34,6 +36,7 @@ internal fun DashboardScreen() {
             title = stringResource(R.string.dashboard_empty_title),
             message = stringResource(R.string.dashboard_empty_message),
             modifier = Modifier.padding(padding),
+            icon = UiR.drawable.ic_home,
         )
     }
 }

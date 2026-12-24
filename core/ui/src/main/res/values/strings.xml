@@ -9,4 +9,5 @@
     <string name="ui_back">Back</string>
     <string name="ui_coming_soon">This screen will be available in a later version.</string>
     <string name="ui_currency_egp">EGP</string>
+    <string name="ui_help_preview_note">This screen is a preview. The points below describe what it will offer when it is complete.</string>
 </resources>

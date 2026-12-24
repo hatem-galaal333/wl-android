@@ -2,5 +2,5 @@
 <resources>
     <string name="reports_title">التقارير</string>
     <string name="reports_help_what_1">الإجماليات والاتجاه الشهري والمصروفات حسب التصنيف.</string>
-    <string name="reports_help_how_1">فلتر حسب الفترة أو المحفظة أو المهمة؛ صدّر أو أرسل بالبريد.</string>
+    <string name="reports_help_how_1">اختر الفترة أو المحفظة أو المهمة لتصفية النتائج، ثم صدّر التقرير أو أرسله بالبريد.</string>
 </resources>

@@ -9,4 +9,5 @@
     <string name="ui_back">رجوع</string>
     <string name="ui_coming_soon">ستتوفر هذه الشاشة في إصدار لاحق.</string>
     <string name="ui_currency_egp">ج.م</string>
+    <string name="ui_help_preview_note">هذه الشاشة نسخة أولية. النقاط التالية تصف ما ستقدمه عند اكتمالها.</string>
 </resources>

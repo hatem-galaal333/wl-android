@@ -19,6 +19,7 @@ internal val ReportsHelp = HelpContent(
     screenTitle = R.string.reports_title,
     whatItShows = listOf(R.string.reports_help_what_1),
     howToUse = listOf(R.string.reports_help_how_1),
+    note = UiR.string.ui_help_preview_note,
 )
 
 fun NavGraphBuilder.reportsScreen() {
@@ -35,6 +36,7 @@ internal fun ReportsScreen() {
             title = stringResource(R.string.reports_title),
             message = stringResource(UiR.string.ui_coming_soon),
             modifier = Modifier.padding(padding),
+            icon = UiR.drawable.ic_reports,
         )
     }
 }

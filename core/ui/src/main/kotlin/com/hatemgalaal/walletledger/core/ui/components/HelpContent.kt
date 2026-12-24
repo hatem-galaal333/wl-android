@@ -13,4 +13,6 @@ data class HelpContent(
     val whatItShows: List<Int>,
     val howToUse: List<Int>,
     val colorsAndStates: List<Int> = emptyList(),
+    /** Optional line shown first, e.g. that the screen is still a preview. */
+    @param:StringRes val note: Int? = null,
 )

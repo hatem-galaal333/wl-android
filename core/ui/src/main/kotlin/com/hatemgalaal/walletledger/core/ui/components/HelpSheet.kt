@@ -31,6 +31,14 @@ fun HelpSheet(content: HelpContent, onDismiss: () -> Unit) {
                 text = stringResource(R.string.ui_help_title, stringResource(content.screenTitle)),
                 style = MaterialTheme.typography.titleLarge,
             )
+            content.note?.let { note ->
+                Text(
+                    text = stringResource(note),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(top = 8.dp),
+                )
+            }
             HelpSection(R.string.ui_help_what, content.whatItShows)
             HelpSection(R.string.ui_help_how, content.howToUse)
             if (content.colorsAndStates.isNotEmpty()) HelpSection(R.string.ui_help_states, content.colorsAndStates)
