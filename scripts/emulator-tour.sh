@@ -105,24 +105,31 @@ adb shell cmd notification post -t "Bank" zebra_tag "Debited 99 EGP ZEBRANOTIF" 
 sleep 3
 if alive; then ok "SMS woke the closed app (receiver ran)"; else bad "SMS did not start the closed app"; fi
 
-# Open the screen WITHOUT force-stop: a force-stop would kill receivers still saving the last messages
-# (run 4 lost one SMS that way). The counters update live, so wait up to 30 s for all five messages.
-adb shell am start -n "$PKG/com.hatemgalaal.walletledger.MainActivity" > /dev/null; sleep 3
-tap_label "الإعدادات" && tap_label "جامع العيّنات"
-for _ in $(seq 10); do
+# Every receiver finishes or gives up within 8 s (CaptureScope timeout). Wait past that before opening the
+# screen with a clean start, so the start can never kill a receiver that is still saving (run 4 lost one SMS).
+adb shell cmd statusbar collapse > /dev/null 2>&1
+sleep 15
+open_collector
+for _ in $(seq 5); do
   saved=$(counter "العيّنات المحفوظة"); blocked=$(counter "رسائل حساسة حُجبت")
   [ "$saved" = "2" ] && [ "$blocked" = "2" ] && break
   sleep 3
 done
+if [ "$saved" = "?" ]; then
+  echo "screen texts: $(dump | grep -o 'text="[^"]*"' | grep -v 'text=""' | head -30 | tr '\n' ' ')" | tee -a "$REPORT"
+  adb shell dumpsys activity activities | grep -m1 topResumedActivity | tee -a "$REPORT"
+fi
 shot "collector-4-after-sms-ar"
 UI=$(dump)
+# Only this app's own screen counts: the system SMS app may show its own notification with the full text.
+APP_UI=$(grep -o "<node [^>]*package=\"$PKG\"[^>]*>" <<< "$UI")
 echo "collector counters: saved=$saved blocked=$blocked" | tee -a "$REPORT"
 if [ "$saved" = "2" ]; then ok "2 financial SMS saved"; else bad "expected 2 saved samples, got $saved"; fi
 if [ "$blocked" = "2" ]; then ok "OTP and card SMS blocked and counted"; else bad "expected 2 blocked, got $blocked"; fi
-if grep -q "ZEBRASHOP" <<< "$UI"; then ok "financial SMS listed"; else bad "financial SMS not listed"; fi
-if grep -qE "482913|4111|PERSONALNOTE|ZEBRANOTIF|01012345678" <<< "$UI"; then
+if grep -q "ZEBRASHOP" <<< "$APP_UI"; then ok "financial SMS listed"; else bad "financial SMS not listed"; fi
+if grep -qE "482913|4111|PERSONALNOTE|ZEBRANOTIF|01012345678" <<< "$APP_UI"; then
   bad "a secret, personal or unpicked text is visible"; else ok "no OTP, card, personal or unpicked text on screen"; fi
-if grep -q "678" <<< "$UI" && ! grep -q "01012345678" <<< "$UI"; then ok "phone number masked"; else bad "phone number not masked"; fi
+if grep -q "678" <<< "$APP_UI" && ! grep -q "01012345678" <<< "$APP_UI"; then ok "phone number masked"; else bad "phone number not masked"; fi
 
 # The database file on disk must be encrypted: no SQLite header, no readable sample text.
 if adb root > /dev/null 2>&1 && sleep 3 && adb shell ls "/data/data/$PKG/databases/ledger.db" > /dev/null 2>&1; then
