@@ -1,6 +1,7 @@
 package com.hatemgalaal.walletledger.core.capture
 
 import com.hatemgalaal.walletledger.core.capture.SampleRecorder.Outcome
+import com.hatemgalaal.walletledger.core.domain.sample.CaptureSettings
 import com.hatemgalaal.walletledger.core.domain.sample.MessageSource
 import com.hatemgalaal.walletledger.core.domain.sample.Sample
 import com.hatemgalaal.walletledger.core.domain.sample.SampleRepository

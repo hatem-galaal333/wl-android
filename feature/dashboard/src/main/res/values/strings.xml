@@ -6,5 +6,11 @@
     <string name="dashboard_help_how_1">Tap a wallet card to open its details.</string>
     <string name="dashboard_help_how_2">Tap the review alert to open the review queue.</string>
     <string name="dashboard_empty_title">No transactions yet</string>
-    <string name="dashboard_empty_message">Transactions will appear here automatically once message reading is enabled in a later version.</string>
+    <string name="dashboard_empty_message">The app now collects message samples only. Transactions will appear here in a later version.</string>
+    <string name="dashboard_collector_on">Sample collection is running</string>
+    <string name="dashboard_collector_off">Sample collection is stopped</string>
+    <plurals name="dashboard_collector_samples">
+        <item quantity="one">%1$d sample saved</item>
+        <item quantity="other">%1$d samples saved</item>
+    </plurals>
 </resources>

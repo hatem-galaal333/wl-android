@@ -6,5 +6,15 @@
     <string name="dashboard_help_how_1">اضغط على بطاقة محفظة لفتح تفاصيلها.</string>
     <string name="dashboard_help_how_2">اضغط على تنبيه المراجعة لفتح قائمة المراجعة.</string>
     <string name="dashboard_empty_title">لا توجد حركات بعد</string>
-    <string name="dashboard_empty_message">ستظهر الحركات هنا تلقائيًا بعد تفعيل قراءة الرسائل في إصدار لاحق.</string>
+    <string name="dashboard_empty_message">يجمع التطبيق حاليًا عيّنات من الرسائل فقط، وستظهر الحركات هنا في إصدار لاحق.</string>
+    <string name="dashboard_collector_on">جمع العيّنات يعمل</string>
+    <string name="dashboard_collector_off">جمع العيّنات متوقف</string>
+    <plurals name="dashboard_collector_samples">
+        <item quantity="zero">لا توجد عيّنات محفوظة</item>
+        <item quantity="one">عيّنة واحدة محفوظة</item>
+        <item quantity="two">عيّنتان محفوظتان</item>
+        <item quantity="few">%1$d عيّنات محفوظة</item>
+        <item quantity="many">%1$d عيّنة محفوظة</item>
+        <item quantity="other">%1$d عيّنة محفوظة</item>
+    </plurals>
 </resources>

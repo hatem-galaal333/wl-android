@@ -1,6 +1,7 @@
 package com.hatemgalaal.walletledger.core.capture
 
 import android.content.Context
+import com.hatemgalaal.walletledger.core.domain.sample.CaptureSettings
 import dagger.hilt.EntryPoint
 import dagger.hilt.InstallIn
 import dagger.hilt.android.EntryPointAccessors

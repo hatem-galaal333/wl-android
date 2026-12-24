@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="permissions_title">Permissions</string>
+    <string name="permissions_intro">The app needs two permissions to collect bank and wallet messages. Everything stays on this device.</string>
+    <string name="permissions_sms_title">Receive SMS</string>
+    <string name="permissions_sms_reason">To read incoming bank and wallet messages as they arrive. Personal messages are ignored and never saved.</string>
+    <string name="permissions_notifications_title">Read bank and wallet notifications</string>
+    <string name="permissions_notifications_reason">To read notifications from the apps you choose only, such as InstaPay or your bank app. Other apps are ignored.</string>
+    <string name="permissions_allow">Allow</string>
+    <string name="permissions_open_settings">Open settings</string>
+    <string name="permissions_open_app_settings">Open app settings</string>
+    <string name="permissions_restricted_title">Cannot turn the permission on?</string>
+    <string name="permissions_restricted_step_1">1. Tap Open app info below.</string>
+    <string name="permissions_restricted_step_2">2. Tap the menu (⋮) at the top, then Allow restricted settings.</string>
+    <string name="permissions_restricted_step_3">3. Come back here and turn the permission on again.</string>
+    <string name="permissions_open_app_info">Open app info</string>
+    <string name="permissions_choose_apps">Choose the apps</string>
+    <string name="permissions_not_asked">The app does not ask for internet, contacts or reading old messages.</string>
+    <string name="permissions_help_what_1">The two permissions the sample collector needs, and whether each one is allowed.</string>
+    <string name="permissions_help_what_2">A guide for when Android blocks the permission as a restricted setting.</string>
+    <string name="permissions_help_how_1">Tap Allow or Open settings next to each permission.</string>
+    <string name="permissions_help_how_2">If the switch is greyed out in Android settings, follow the three steps in the guide.</string>
+    <string name="apps_title">Choose the apps</string>
+    <string name="apps_intro">Only notifications from the ticked apps are read. Bank and wallet apps are ticked for you; check the list.</string>
+    <string name="apps_search">Search apps</string>
+    <string name="apps_no_match">No app matches the search.</string>
+    <string name="apps_suggested">Suggested: bank or wallet</string>
+    <string name="apps_save">Save (%1$d)</string>
+    <string name="apps_help_what_1">The apps installed on this phone. Suggested bank and wallet apps come first.</string>
+    <string name="apps_help_what_2">Notifications from apps that are not ticked are never read.</string>
+    <string name="apps_help_how_1">Tick or untick an app by tapping its row.</string>
+    <string name="apps_help_how_2">Tap Save to keep the list.</string>
+</resources>

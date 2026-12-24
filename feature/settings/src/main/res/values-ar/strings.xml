@@ -3,4 +3,9 @@
     <string name="settings_title">الإعدادات</string>
     <string name="settings_help_what_1">كل إعدادات التطبيق مجمّعة حسب الموضوع.</string>
     <string name="settings_help_how_1">اضغط على أي عنصر لفتح شاشته.</string>
+    <string name="settings_samples">جامع العيّنات</string>
+    <string name="settings_samples_hint">جمع رسائل البنوك والمحافظ ليتعلّم التطبيق قراءتها</string>
+    <string name="settings_permissions">الأذونات</string>
+    <string name="settings_permissions_hint">الرسائل النصية والوصول إلى الإشعارات</string>
+    <string name="settings_more_later">ستُضاف إعدادات أخرى في الإصدارات القادمة.</string>
 </resources>

@@ -1,5 +1,6 @@
 package com.hatemgalaal.walletledger.core.capture
 
+import com.hatemgalaal.walletledger.core.domain.sample.CaptureSettings
 import com.hatemgalaal.walletledger.core.domain.sample.MessageSource
 import com.hatemgalaal.walletledger.core.domain.sample.SampleRepository
 import com.hatemgalaal.walletledger.core.domain.time.Clock

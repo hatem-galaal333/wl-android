@@ -7,31 +7,14 @@ import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringSetPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
+import com.hatemgalaal.walletledger.core.domain.sample.CaptureSettings
 import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 import javax.inject.Singleton
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 
 private val Context.captureStore: DataStore<Preferences> by preferencesDataStore(name = "capture_settings")
-
-/** Collector on/off and the apps whose notifications may be read (FR-CAP-2: the user picks them). */
-interface CaptureSettings {
-    val collectorEnabled: Flow<Boolean>
-    val selectedApps: Flow<Set<String>>
-
-    /** False until the user has confirmed the app list once (so pre-ticked suggestions are never used silently). */
-    val appsConfirmed: Flow<Boolean>
-
-    suspend fun isCollectorEnabled(): Boolean = collectorEnabled.first()
-
-    suspend fun isAppSelected(packageName: String): Boolean = packageName in selectedApps.first()
-
-    suspend fun setCollectorEnabled(enabled: Boolean)
-
-    suspend fun setSelectedApps(packages: Set<String>)
-}
 
 @Singleton
 internal class DataStoreCaptureSettings @Inject constructor(@param:ApplicationContext private val context: Context) :

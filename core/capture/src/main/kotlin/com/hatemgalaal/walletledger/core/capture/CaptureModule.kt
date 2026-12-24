@@ -1,5 +1,6 @@
 package com.hatemgalaal.walletledger.core.capture
 
+import com.hatemgalaal.walletledger.core.domain.sample.CaptureSettings
 import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn
