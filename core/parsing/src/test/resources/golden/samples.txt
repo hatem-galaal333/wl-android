@@ -1,0 +1,87 @@
+# Golden sample cases (spec §8.1), FAKE numbers and names only.
+# Each case: "## name", then sender:, source: (SMS|NOTIFICATION, default SMS), in:, out: (text | SENSITIVE | DROP).
+# Real samples from the collector are added here in Phase 3 after anonymising them.
+
+## T1 VF-Cash received
+sender: VF-Cash
+source: SMS
+in: تم استلام مبلغ 500.00 جنيه من رقم 01012345678 المسجل بإسم أحمد محمد على رقم محفظتك 01098765432. رصيدك الحالي: 1500.25 جنيه تاريخ العملية: 14:05 15-12-26 رقم العملية: 123456789012
+out: تم استلام مبلغ 500.00 جنيه من رقم ••••••••678 المسجل بإسم أ*** م*** على رقم محفظتك ••••••••432. رصيدك الحالي: 1500.25 جنيه تاريخ العملية: 14:05 15-12-26 رقم العملية: ############
+
+## T2 VF-Cash sent with fee
+sender: VF-Cash
+source: SMS
+in: تم تحويل 200 جنيه لرقم 01111111222 مصاريف الخدمة 1 جنيه رصيد حسابك فى فودافون كاش الحالي 1299.25. تاريخ العملية 09:10 16-12-26 : رقم العملية 987654321098 :
+out: تم تحويل 200 جنيه لرقم ••••••••222 مصاريف الخدمة 1 جنيه رصيد حسابك فى فودافون كاش الحالي 1299.25. تاريخ العملية 09:10 16-12-26 : رقم العملية ############ :
+
+## T3 VF-Cash mobile top-up
+sender: VF-Cash
+source: SMS
+in: تم شحن رصيد موبايلك ب 46 ج بنجاح وخصم 65.71 ج من محفظتك شاملة الضريبة; رصيد حسابك في فودافون كاش الحالي 1233.54.
+out: تم شحن رصيد موبايلك ب 46 ج بنجاح وخصم 65.71 ج من محفظتك شاملة الضريبة; رصيد حسابك في فودافون كاش الحالي 1233.54.
+
+## T4 VF-Cash online card fee
+sender: VF-Cash
+source: SMS
+in: تم اصدار كارت الدفع اونلاين بنجاح و خصم 5 جنيه تكلفة الخدمة. رصيد محفظتك الحالي 1228.54 جنيه. رقم العملية: 111122223333
+out: تم اصدار كارت الدفع اونلاين بنجاح و خصم 5 جنيه تكلفة الخدمة. رصيد محفظتك الحالي 1228.54 جنيه. رقم العملية: ############
+
+## T5 VF-Cash online card data is never stored
+sender: VF-Cash
+source: SMS
+in: بيانات كارت الدفع أونلاين: رقم الكارت 5078 0312 3456 7890 تاريخ الانتهاء 12/29 CVV 123
+out: SENSITIVE
+
+## T6 VF-Cash promo from a known sender is kept
+sender: VF-Cash
+source: SMS
+in: استمتع بخصم 20% على مشترياتك مع فودافون كاش
+out: استمتع بخصم 20% على مشترياتك مع فودافون كاش
+
+## T7 HDB outgoing IPN
+sender: HDB t 19995
+source: SMS
+in: Dear Valued Customer, your IPN Transfer of EGP 300.00 with transaction no. FT26350ABC12 on 2026-12-15 is done successfully
+out: Dear Valued Customer, your IPN Transfer of EGP 300.00 with transaction no. FT#####ABC## on 2026-12-15 is done successfully
+
+## T8 HDB incoming IPN with Arabic name
+sender: HDB t 19995
+source: SMS
+in: Dear Valued Customer, you have received an IPN Transfer of EGP 750.50 from محمود علي حسن with transaction no. FT26351XYZ99 on 2026-12-16
+out: Dear Valued Customer, you have received an IPN Transfer of EGP 750.50 from م*** ع*** ح*** with transaction no. FT#####XYZ## on 2026-12-16
+
+## T9 NBE ATM withdrawal
+sender: BanK-AlAhly
+source: SMS
+in: تم خصم 1000 جم من بطاقة المرتبات رقم 4321 عند ATM585 يوم 15-12 الساعة 13:45 المتاح 2500.75 جم
+out: تم خصم 1000 جم من بطاقة المرتبات رقم 4321 عند ATM585 يوم 15-12 الساعة 13:45 المتاح 2500.75 جم
+
+## T10 NBE instant transfer to a masked name
+sender: BanK-AlAhly
+source: SMS
+in: تم تنفيذ تحويل لحظي من بطاقتكم مسبقة الدفع بمبلغ 250 جم إلى حاتم ع*** رقم مرجعي 556677889900 يوم 16-12 الساعة 10:00
+out: تم تنفيذ تحويل لحظي من بطاقتكم مسبقة الدفع بمبلغ 250 جم إلى ح*** ع*** رقم مرجعي ############ يوم 16-12 الساعة 10:00
+
+## T11 NBE bill payment
+sender: BanK-AlAhly
+source: SMS
+in: تم خصم مبلغ 150 جم لحظيا باستخدام شبكة المدفوعات اللحظية من بطاقتكم مسبقة الدفع عند فاتورة كهرباء يوم 17-12 الساعة 08:30 مرجع التاجر 77665544
+out: تم خصم مبلغ 150 جم لحظيا باستخدام شبكة المدفوعات اللحظية من بطاقتكم مسبقة الدفع عند فاتورة كهرباء يوم 17-12 الساعة 08:30 مرجع التاجر ########
+
+## T12 NBE online purchase with thousands separator
+sender: BanK-AlAhly
+source: SMS
+in: تمت عملية شراء الآن بمبلغ EGP 1,099.99 عند التاجر AMAZON EG في 18.12.2026 19:20 بالبطاقة رقم 4321.
+out: تمت عملية شراء الآن بمبلغ EGP 1,099.99 عند التاجر AMAZON EG في 18.12.2026 19:20 بالبطاقة رقم 4321.
+
+## T13 NBE declined is kept as a sample (for the ignore rule)
+sender: BanK-AlAhly
+source: SMS
+in: ناسف لعدم إتمام المعاملة بمبلغ 500 جم باستخدام البطاقة رقم 4321 عند FAWRY بسبب عدم كفاية الرصيد
+out: ناسف لعدم إتمام المعاملة بمبلغ 500 جم باستخدام البطاقة رقم 4321 عند FAWRY بسبب عدم كفاية الرصيد
+
+## Notification from a picked app
+sender: com.example.instapay
+source: NOTIFICATION
+in: تم تحويل 100 جنيه إلى مصطفى ك*** بنجاح. رقم مرجعي 123456789
+out: تم تحويل 100 جنيه إلى م*** ك*** بنجاح. رقم مرجعي #########
