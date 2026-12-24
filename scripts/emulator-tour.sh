@@ -102,12 +102,20 @@ adb emu sms send 19995 "CVV 123 for card 4111 1111 1111 1111 exp 12/29" > /dev/n
 adb emu sms send 01011112222 "PERSONALNOTE send me 50 EGP please" > /dev/null
 adb emu sms send 19995 "تم تحويل 300 جنيه إلى رقم 01012345678 بنجاح" > /dev/null
 adb shell cmd notification post -t "Bank" zebra_tag "Debited 99 EGP ZEBRANOTIF" > /dev/null  # shell app: not picked
-sleep 8
-if alive; then ok "SMS woke the closed app (receiver ran)"; else ok "SMS handled (process already finished)"; fi
+sleep 3
+if alive; then ok "SMS woke the closed app (receiver ran)"; else bad "SMS did not start the closed app"; fi
 
-open_collector; shot "collector-4-after-sms-ar"
+# Open the screen WITHOUT force-stop: a force-stop would kill receivers still saving the last messages
+# (run 4 lost one SMS that way). The counters update live, so wait up to 30 s for all five messages.
+adb shell am start -n "$PKG/com.hatemgalaal.walletledger.MainActivity" > /dev/null; sleep 3
+tap_label "الإعدادات" && tap_label "جامع العيّنات"
+for _ in $(seq 10); do
+  saved=$(counter "العيّنات المحفوظة"); blocked=$(counter "رسائل حساسة حُجبت")
+  [ "$saved" = "2" ] && [ "$blocked" = "2" ] && break
+  sleep 3
+done
+shot "collector-4-after-sms-ar"
 UI=$(dump)
-saved=$(counter "العيّنات المحفوظة"); blocked=$(counter "رسائل حساسة حُجبت")
 echo "collector counters: saved=$saved blocked=$blocked" | tee -a "$REPORT"
 if [ "$saved" = "2" ]; then ok "2 financial SMS saved"; else bad "expected 2 saved samples, got $saved"; fi
 if [ "$blocked" = "2" ]; then ok "OTP and card SMS blocked and counted"; else bad "expected 2 blocked, got $blocked"; fi
