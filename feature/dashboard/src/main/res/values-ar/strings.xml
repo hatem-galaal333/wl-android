@@ -13,8 +13,8 @@
         <item quantity="zero">لا توجد عيّنات محفوظة</item>
         <item quantity="one">عيّنة واحدة محفوظة</item>
         <item quantity="two">عيّنتان محفوظتان</item>
-        <item quantity="few">%1$d عيّنات محفوظة</item>
-        <item quantity="many">%1$d عيّنة محفوظة</item>
-        <item quantity="other">%1$d عيّنة محفوظة</item>
+        <item quantity="few">%1$s عيّنات محفوظة</item>
+        <item quantity="many">%1$s عيّنة محفوظة</item>
+        <item quantity="other">%1$s عيّنة محفوظة</item>
     </plurals>
 </resources>

@@ -93,7 +93,13 @@ private fun CollectorCard(status: CollectorStatus, onOpen: () -> Unit) {
             colors = ListItemDefaults.colors(containerColor = container),
             leadingContent = { Icon(painterResource(UiR.drawable.ic_science), contentDescription = null) },
             supportingContent = {
-                Text(pluralStringResource(R.plurals.dashboard_collector_samples, status.samples, status.samples))
+                Text(
+                    pluralStringResource(
+                        R.plurals.dashboard_collector_samples,
+                        status.samples,
+                        status.samples.toString(),
+                    ),
+                )
             },
             trailingContent = { Icon(painterResource(UiR.drawable.ic_chevron), contentDescription = null) },
         ) {

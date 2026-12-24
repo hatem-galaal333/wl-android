@@ -10,7 +10,7 @@
     <string name="dashboard_collector_on">Sample collection is running</string>
     <string name="dashboard_collector_off">Sample collection is stopped</string>
     <plurals name="dashboard_collector_samples">
-        <item quantity="one">%1$d sample saved</item>
-        <item quantity="other">%1$d samples saved</item>
+        <item quantity="one">%1$s sample saved</item>
+        <item quantity="other">%1$s samples saved</item>
     </plurals>
 </resources>

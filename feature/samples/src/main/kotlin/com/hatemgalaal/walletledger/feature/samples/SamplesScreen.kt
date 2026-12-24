@@ -162,15 +162,20 @@ private fun CollectorSwitchCard(enabled: Boolean, active: Boolean, onChange: (Bo
 
 @Composable
 private fun MissingAccessCard(onOpen: () -> Unit) {
+    // Text and button are stacked, so the message keeps the full width even with the largest system font.
     Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.errorContainer)) {
-        Row(Modifier.fillMaxWidth().padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
-            Icon(painterResource(UiR.drawable.ic_warning), contentDescription = null)
-            Text(
-                stringResource(R.string.samples_missing_access),
-                modifier = Modifier.weight(1f).padding(horizontal = 12.dp),
-                style = MaterialTheme.typography.bodyMedium,
-            )
-            TextButton(onClick = onOpen) { Text(stringResource(R.string.samples_grant)) }
+        Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 8.dp, top = 16.dp, bottom = 4.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Icon(painterResource(UiR.drawable.ic_warning), contentDescription = null)
+                Text(
+                    stringResource(R.string.samples_missing_access),
+                    modifier = Modifier.padding(start = 12.dp, end = 8.dp),
+                    style = MaterialTheme.typography.bodyMedium,
+                )
+            }
+            TextButton(onClick = onOpen, modifier = Modifier.align(Alignment.End)) {
+                Text(stringResource(R.string.samples_grant))
+            }
         }
     }
 }
@@ -186,7 +191,7 @@ private fun AppsRow(count: Int, onOpen: () -> Unit) {
                     if (count == 0) {
                         stringResource(R.string.samples_apps_none)
                     } else {
-                        pluralStringResource(R.plurals.samples_apps_count, count, count)
+                        pluralStringResource(R.plurals.samples_apps_count, count, count.toString())
                     },
                 )
             },
@@ -264,8 +269,9 @@ private fun SampleCard(sample: Sample) {
     val locale = LocalLocale.current.platformLocale
     // Western digits always (project rule), month names in the app language.
     val formatter = remember(locale) {
-        DateTimeFormatter.ofPattern("d MMM, HH:mm", locale).withDecimalStyle(DecimalStyle.STANDARD)
+        DateTimeFormatter.ofPattern("d MMM  HH:mm", locale).withDecimalStyle(DecimalStyle.STANDARD)
     }
+    val sender = rememberSenderName(sample)
     val sourceIcon = if (sample.source == MessageSource.SMS) UiR.drawable.ic_sms else UiR.drawable.ic_notification
     val sourceLabel = if (sample.source ==
         MessageSource.SMS
@@ -284,7 +290,7 @@ private fun SampleCard(sample: Sample) {
                     tint = MaterialTheme.colorScheme.primary,
                 )
                 Text(
-                    sample.sender,
+                    sender,
                     style = MaterialTheme.typography.labelLarge,
                     modifier = Modifier.weight(1f).padding(horizontal = 8.dp),
                     maxLines = 1,
@@ -303,6 +309,19 @@ private fun SampleCard(sample: Sample) {
                 overflow = TextOverflow.Ellipsis,
             )
         }
+    }
+}
+
+/** Notifications are stored by package name; people know the app by its name, so show that when installed. */
+@Composable
+private fun rememberSenderName(sample: Sample): String {
+    val context = LocalContext.current
+    return remember(sample.sender, sample.source) {
+        if (sample.source != MessageSource.NOTIFICATION) return@remember sample.sender
+        runCatching {
+            val pm = context.packageManager
+            pm.getApplicationLabel(pm.getApplicationInfo(sample.sender, 0)).toString()
+        }.getOrDefault(sample.sender)
     }
 }
 

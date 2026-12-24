@@ -25,7 +25,7 @@
     <string name="apps_search">Search apps</string>
     <string name="apps_no_match">No app matches the search.</string>
     <string name="apps_suggested">Suggested: bank or wallet</string>
-    <string name="apps_save">Save (%1$d)</string>
+    <string name="apps_save">Save (%1$s)</string>
     <string name="apps_help_what_1">The apps installed on this phone. Suggested bank and wallet apps come first.</string>
     <string name="apps_help_what_2">Notifications from apps that are not ticked are never read.</string>
     <string name="apps_help_how_1">Tick or untick an app by tapping its row.</string>

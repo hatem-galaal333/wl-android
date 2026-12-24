@@ -47,7 +47,7 @@ internal fun AppsScreen(onDone: () -> Unit, viewModel: AppsViewModel = hiltViewM
                     onClick = viewModel::save,
                     enabled = !state.loading,
                     modifier = Modifier.fillMaxWidth().padding(16.dp),
-                ) { Text(stringResource(R.string.apps_save, state.selected.size)) }
+                ) { Text(stringResource(R.string.apps_save, state.selected.size.toString())) }
             }
         },
     ) { padding ->

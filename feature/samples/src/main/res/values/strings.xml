@@ -10,8 +10,8 @@
     <string name="samples_apps_title">Apps whose notifications are read</string>
     <string name="samples_apps_none">No apps chosen yet. Tap to choose.</string>
     <plurals name="samples_apps_count">
-        <item quantity="one">%1$d app</item>
-        <item quantity="other">%1$d apps</item>
+        <item quantity="one">%1$s app</item>
+        <item quantity="other">%1$s apps</item>
     </plurals>
     <string name="samples_count_total">Saved samples</string>
     <string name="samples_count_blocked">Sensitive, blocked</string>

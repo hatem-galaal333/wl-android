@@ -10,12 +10,12 @@
     <string name="samples_apps_title">التطبيقات التي تُقرأ إشعاراتها</string>
     <string name="samples_apps_none">لم تُختر أي تطبيقات بعد. اضغط للاختيار.</string>
     <plurals name="samples_apps_count">
-        <item quantity="zero">%1$d تطبيق</item>
+        <item quantity="zero">%1$s تطبيق</item>
         <item quantity="one">تطبيق واحد</item>
         <item quantity="two">تطبيقان</item>
-        <item quantity="few">%1$d تطبيقات</item>
-        <item quantity="many">%1$d تطبيقًا</item>
-        <item quantity="other">%1$d تطبيق</item>
+        <item quantity="few">%1$s تطبيقات</item>
+        <item quantity="many">%1$s تطبيقًا</item>
+        <item quantity="other">%1$s تطبيق</item>
     </plurals>
     <string name="samples_count_total">العيّنات المحفوظة</string>
     <string name="samples_count_blocked">رسائل حساسة حُجبت</string>

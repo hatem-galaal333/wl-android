@@ -25,7 +25,7 @@
     <string name="apps_search">البحث في التطبيقات</string>
     <string name="apps_no_match">لا يوجد تطبيق يطابق البحث.</string>
     <string name="apps_suggested">مقترح: بنك أو محفظة</string>
-    <string name="apps_save">حفظ (%1$d)</string>
+    <string name="apps_save">حفظ (%1$s)</string>
     <string name="apps_help_what_1">التطبيقات المثبّتة على هذا الهاتف، وتظهر تطبيقات البنوك والمحافظ المقترحة أولًا.</string>
     <string name="apps_help_what_2">لا تُقرأ أبدًا إشعارات التطبيقات غير المحدّدة.</string>
     <string name="apps_help_how_1">اضغط على صف التطبيق لتحديده أو إلغاء تحديده.</string>
