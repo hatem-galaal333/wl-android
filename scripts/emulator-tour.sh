@@ -218,16 +218,26 @@ if adb shell monkey -p "$PKG" -s 42 --throttle 40 --pct-syskeys 0 --pct-appswitc
   bad "monkey found a crash/ANR (monkey.txt)"; fi
 shot "stress-after-monkey"
 
-# 7) Cold-start time, median of 5 (budget: under 1500 ms on the emulator).
+# 7) Cold-start time (budget: median under 1500 ms on the emulator). Emulator timings are noisy, so each
+# start gets 3 s to settle and the median of 7 is used. It is measured twice: without and with notification
+# access, because with access Android also starts the app's notification listener at every launch.
+LISTENER="$PKG/com.hatemgalaal.walletledger.core.capture.FinancialNotificationListener"
+cold_median() {
+  local times=() t
+  for _ in 1 2 3 4 5 6 7; do
+    adb shell am force-stop "$PKG"; sleep 3
+    t=$(adb shell am start -W -n "$PKG/com.hatemgalaal.walletledger.MainActivity" | sed -n 's/TotalTime: *//p' | tr -d '\r')
+    times+=("$t"); sleep 1
+  done
+  echo "cold start ms ($1): ${times[*]}" >> "$REPORT"
+  printf "%s\n" "${times[@]}" | sort -n | sed -n 4p
+}
 CTX=startup
-times=()
-for _ in 1 2 3 4 5; do
-  adb shell am force-stop "$PKG"
-  t=$(adb shell am start -W -n "$PKG/com.hatemgalaal.walletledger.MainActivity" | sed -n 's/TotalTime: *//p' | tr -d '\r')
-  times+=("$t"); sleep 1
-done
-median=$(printf "%s\n" "${times[@]}" | sort -n | sed -n 3p)
-echo "cold start ms: ${times[*]} (median $median)" | tee -a "$REPORT"
+adb shell cmd notification disallow_listener "$LISTENER" > /dev/null
+base=$(cold_median "no notification access")
+adb shell cmd notification allow_listener "$LISTENER" > /dev/null
+median=$(cold_median "with notification access")
+echo "cold start median: ${base} ms without access, ${median} ms with access" | tee -a "$REPORT"
 if [ "${median:-99999}" -lt 1500 ]; then ok "cold start median ${median} ms"; else bad "cold start too slow: ${median} ms"; fi
 
 # 8) Any crash or freeze anywhere in the run.
