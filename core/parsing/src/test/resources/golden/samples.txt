@@ -85,3 +85,9 @@ sender: com.example.instapay
 source: NOTIFICATION
 in: تم تحويل 100 جنيه إلى مصطفى ك*** بنجاح. رقم مرجعي 123456789
 out: تم تحويل 100 جنيه إلى م*** ك*** بنجاح. رقم مرجعي #########
+
+## Transfer to a number after "إلى" (the word رقم is not a name)
+sender: 19995
+source: SMS
+in: تم تحويل 300 جنيه إلى رقم 01012345678 بنجاح
+out: تم تحويل 300 جنيه إلى رقم ••••••••678 بنجاح

@@ -6,4 +6,4 @@
 
 **May depend on.** Compose only (no feature, no domain logic).
 
-**Status.** Phase 1.
+**Status.** Phase 1; Phase 2 added `AppTopBar(onBack)` and `access/CaptureAccess` (are the two collector permissions granted, re-read on resume).

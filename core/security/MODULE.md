@@ -6,4 +6,4 @@
 
 **May depend on.** Nothing yet.
 
-**Status.** Phase 2/7.
+**Status.** Phase 2: `DatabaseKeyProvider` (random 256-bit key, wrapped by an AndroidKeyStore AES-GCM key, stored in no-backup storage). App lock: Phase 7.

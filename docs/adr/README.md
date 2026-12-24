@@ -11,3 +11,5 @@
 - [ADR-009](ADR-009.md) Display name injected at build time (Accepted)
 - [ADR-010](ADR-010.md) Fine-grained modules with enforced boundaries (Accepted)
 - [ADR-011](ADR-011.md) Build toolchain workarounds for Phase 1 (Accepted)
+- [ADR-012](ADR-012.md) Encrypt the database from v0.1 (Accepted)
+- [ADR-013](ADR-013.md) Sample export format: JSON Lines via the share sheet (Accepted)

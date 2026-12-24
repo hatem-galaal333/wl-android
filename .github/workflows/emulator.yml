@@ -1,6 +1,7 @@
 name: Emulator tour
 
-# Runs the app on an Android emulator, opens every screen and uploads screenshots.
+# Runs the app on an Android emulator, opens every screen, checks the sample collector end to end,
+# runs the device tests and uploads screenshots.
 on:
   pull_request:
   workflow_dispatch:
@@ -41,7 +42,8 @@ jobs:
       - name: Build benchmark APK
         run: ./gradlew :app:assembleBenchmark
 
-      - name: Run the tour on a Pixel-sized emulator (Android 15)
+      # Then the device test that the database file holds no readable text (ADR-012).
+      - name: Run the tour and device tests on a Pixel-sized emulator (Android 15)
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 35
@@ -50,7 +52,7 @@ jobs:
           profile: pixel_6
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
-          script: scripts/emulator-tour.sh app/build/outputs/apk/benchmark/app-benchmark.apk tour-screens com.hatemgalaal.walletledger.benchmark
+          script: scripts/emulator-tour.sh app/build/outputs/apk/benchmark/app-benchmark.apk tour-screens com.hatemgalaal.walletledger.benchmark; tour=$?; ./gradlew :core:database:connectedDebugAndroidTest; device=$?; exit $((tour + device))
 
       - uses: actions/upload-artifact@v4
         if: always()
