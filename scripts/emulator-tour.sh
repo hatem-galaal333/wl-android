@@ -13,12 +13,14 @@ ok() { echo "PASS  $*" | tee -a "$REPORT"; }
 bad() { echo "FAIL  $*" | tee -a "$REPORT"; echo "::error::$*"; FAILS=$((FAILS + 1)); }
 adb install -r "$APK" > /dev/null
 adb logcat -c
+# Wait until Android has fully started and the home screen is idle before the first UI dump.
+until [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = "1" ]; do sleep 2; done
+adb shell input keyevent KEYCODE_WAKEUP; adb shell wm dismiss-keyguard; sleep 5
 
 # Centre of the first node whose text or content-desc equals $1 (from a UI dump).
-tap_label() {
-  adb shell uiautomator dump /sdcard/ui.xml > /dev/null
-  local xy
-  xy=$(adb shell cat /sdcard/ui.xml | python3 -c '
+find_label() {
+  adb shell uiautomator dump /sdcard/ui.xml > "$OUT/.dump.log" 2>&1
+  adb shell cat /sdcard/ui.xml | python3 -c '
 import sys, re
 label = sys.argv[1]
 xml = sys.stdin.read()
@@ -27,8 +29,19 @@ for m in re.finditer(r"<node [^>]*>", xml):
     if f"text=\"{label}\"" in n or f"content-desc=\"{label}\"" in n:
         x1, y1, x2, y2 = map(int, re.search(r"bounds=\"\[(\d+),(\d+)\]\[(\d+),(\d+)\]\"", n).groups())
         print((x1 + x2) // 2, (y1 + y2) // 2); break
-' "$1")
-  if [ -z "$xy" ]; then bad "not found on screen: $1 ($CTX)"; return 1; fi
+' "$1"
+}
+
+# Taps a label. Right after boot the UI dump can fail or catch the screen mid-draw, so it tries 3 times
+# before reporting the label as missing (the first run on a fresh emulator once failed every lookup).
+tap_label() {
+  local xy="" try
+  for try in 1 2 3; do
+    xy=$(find_label "$1")
+    [ -n "$xy" ] && break
+    sleep 2
+  done
+  if [ -z "$xy" ]; then bad "not found on screen: $1 ($CTX) [dump: $(tr -d '\r\n' < "$OUT/.dump.log")]"; return 1; fi
   adb shell input tap $xy
   sleep 2
 }
@@ -204,5 +217,6 @@ if [ "${median:-99999}" -lt 1500 ]; then ok "cold start median ${median} ms"; el
 if adb logcat -d | grep -E "FATAL EXCEPTION|ANR in $PKG" > "$OUT/crashes.txt"; then
   bad "crash or freeze in log (crashes.txt)"; else ok "no crash or freeze in the whole run"; rm -f "$OUT/crashes.txt"; fi
 
+rm -f "$OUT/.dump.log"
 echo "----"; echo "Screenshots: $(ls "$OUT"/*.png | wc -l), failures: $FAILS" | tee -a "$REPORT"
 exit "$FAILS"
