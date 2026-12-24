@@ -213,7 +213,9 @@ if adb shell dumpsys activity activities | grep -q "topResumedActivity.*$PKG"; t
 CTX=monkey
 launch
 if adb shell monkey -p "$PKG" -s 42 --throttle 40 --pct-syskeys 0 --pct-appswitch 0 -v 3000 > "$OUT/monkey.txt" 2>&1 \
-   && grep -q "Monkey finished" "$OUT/monkey.txt"; then ok "3000 random events survived"; else bad "monkey found a crash/ANR (monkey.txt)"; fi
+   && grep -q "Monkey finished" "$OUT/monkey.txt"; then ok "3000 random events survived"; else
+  echo "::group::monkey tail"; grep -E -A30 "CRASH|ANR|Exception" "$OUT/monkey.txt" | head -80; echo "::endgroup::"
+  bad "monkey found a crash/ANR (monkey.txt)"; fi
 shot "stress-after-monkey"
 
 # 7) Cold-start time, median of 5 (budget: under 1500 ms on the emulator).
@@ -229,7 +231,11 @@ echo "cold start ms: ${times[*]} (median $median)" | tee -a "$REPORT"
 if [ "${median:-99999}" -lt 1500 ]; then ok "cold start median ${median} ms"; else bad "cold start too slow: ${median} ms"; fi
 
 # 8) Any crash or freeze anywhere in the run.
-if adb logcat -d | grep -E "FATAL EXCEPTION|ANR in $PKG" > "$OUT/crashes.txt"; then
+if adb logcat -d | grep -E "FATAL EXCEPTION|ANR in $PKG" > /dev/null; then
+  # Keep the whole stack trace, and print it in the job log so it can be read without the artifact.
+  adb logcat -d -b crash > "$OUT/crashes.txt"
+  adb logcat -d | grep -E -A40 "FATAL EXCEPTION|ANR in $PKG" >> "$OUT/crashes.txt"
+  echo "::group::crash details"; head -120 "$OUT/crashes.txt"; echo "::endgroup::"
   bad "crash or freeze in log (crashes.txt)"; else ok "no crash or freeze in the whole run"; rm -f "$OUT/crashes.txt"; fi
 
 rm -f "$OUT/.dump.log"
