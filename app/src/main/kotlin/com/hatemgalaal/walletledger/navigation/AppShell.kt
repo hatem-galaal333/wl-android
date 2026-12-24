@@ -12,8 +12,10 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavHostController
@@ -53,6 +55,8 @@ private fun AppNavHost(navController: NavHostController) {
 private fun BottomBar(navController: NavHostController) {
     val backStackEntry by navController.currentBackStackEntryAsState()
     val current = backStackEntry?.destination
+    // With very large system fonts five labels cannot fit; show only the selected tab's label then.
+    val showAllLabels = LocalDensity.current.fontScale < LARGE_FONT_SCALE
     NavigationBar {
         TopLevelDestination.entries.forEach { destination ->
             val selected = current?.hierarchy?.any { it.route == destination.route } == true
@@ -68,9 +72,11 @@ private fun BottomBar(navController: NavHostController) {
                 icon = {
                     Icon(
                         painter = painterResource(if (selected) destination.selectedIcon else destination.icon),
-                        contentDescription = null,
+                        // The label names the tab; when it is hidden, the icon must name it for TalkBack.
+                        contentDescription = if (showAllLabels || selected) null else stringResource(destination.label),
                     )
                 },
+                alwaysShowLabel = showAllLabels,
                 label = {
                     // One line always: long labels (e.g. "Transactions") must not wrap under the icon.
                     Text(
@@ -78,9 +84,13 @@ private fun BottomBar(navController: NavHostController) {
                         style = MaterialTheme.typography.labelSmall,
                         maxLines = 1,
                         softWrap = false,
+                        overflow = TextOverflow.Ellipsis,
                     )
                 },
             )
         }
     }
 }
+
+/** System font scale from which only the selected bottom-bar label is shown. */
+private const val LARGE_FONT_SCALE = 1.3f

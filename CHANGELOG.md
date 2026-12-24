@@ -8,6 +8,11 @@ All notable changes. Versions follow semantic versioning.
 - Help sheets on preview screens say the screen is a preview before describing future features.
 - Formal Arabic in help text (no "فلتر"); bottom-bar labels stay on one line in English.
 - Empty and preview screens show an icon.
+- With very large system fonts the bottom bar shows only the selected label (others were cut); hidden labels are still read by TalkBack.
+- `Money` rejects the single unrepresentable value (Long.MIN_VALUE) instead of printing a wrong amount.
+### Added (tests)
+- Harsh emulator tour on every PR (AR/EN, light/dark, largest font, small screen, rotation, process death, back button, 3000 random events, cold-start budget).
+- Hostile-input money tests (100k round trips, overflow, malformed text).
 ### Added
 - Project skeleton: `:app`, 8 core modules, 12 feature modules, convention plugins, module boundary check.
 - `Money` (integer minor units) with golden tests.
